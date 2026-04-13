@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TexasRoof + Energy - Roofing & Smart Energy Management</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f7fa;
+            color: #1a1a1a;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #ff6b35 0%, #ff4500 100%);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar h1 {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+            list-style: none;
+        }
+
+        .nav-links button {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 1px solid white;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .nav-links button:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .nav-links button.active {
+            background: white;
+            color: #ff6b35;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: white;
+            border: 0.5px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            transform: translateY(-4px);
+        }
+
+        .card h2 {
+            color: #ff6b35;
+            margin-bottom: 1rem;
+            font-size: 20px;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #ff6b35 0%, #ff4500 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 12px rgba(255, 107, 53, 0.4);
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #1a1a1a;
+            border: 1px solid #ddd;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 0.5px solid #ddd;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #ff6b35;
+            box-shadow: 0 0 10px rgba(255, 107, 53, 0.2);
+        }
+
+        .input-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, #ff6b35 0%, #ff4500 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .alert {
+            background: #e8f5e9;
+            border: 1px solid #4caf50;
+            color: #2e7d32;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .alert.info {
+            background: #e3f2fd;
+            border-color: #2196f3;
+            color: #1565c0;
+        }
+
+        .alert.warning {
+            background: #fff3e0;
+            border-color: #ff9800;
+            color: #e65100;
+        }
+
+        .list {
+            list-style: none;
+        }
+
+        .list li {
+            padding: 0.75rem 0;
+            border-bottom: 0.5px solid #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .list li:last-child {
+            border-bottom: none;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #f0f0f0;
+            color: #666;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge.success {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .badge.warning {
+            background: #fff3e0;
+            color: #e65100;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-content h2 {
+            margin-bottom: 1rem;
+            color: #ff6b35;
+        }
+
+        .close-btn {
+            float: right;
+            font-size: 28px;
+            cursor: pointer;
+            color: #999;
+            border: none;
+            background: none;
+        }
+
+        .close-btn:hover {
+            color: #1a1a1a;
+        }
+
+        .provider-row {
+            display: grid;
+            grid-template-columns: 60px 1fr 1fr 1fr;
+            gap: 1rem;
+            align-items: center;
+            padding: 1rem;
+            background: #f9f9f9;
+            border-radius: 6px;
+            margin-bottom: 0.75rem;
+        }
+
+        .provider-icon {
+            font-size: 32px;
+        }
+
+        .provider-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .provider-name {
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+
+        .provider-rate {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .price {
+            font-weight: 700;
+            color: #ff6b35;
+            font-size: 16px;
+        }
+
+        .savings {
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 0.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .ai-recommendations {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+        }
+
+        .ai-recommendations h3 {
+            margin-bottom: 1rem;
+            font-size: 18px;
+        }
+
+        .recommendation {
+            background: rgba(255,255,255,0.1);
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: start;
+            gap: 0.75rem;
+        }
+
+        .recommendation-icon {
+            font-size: 20px;
+        }
+
+        .recommendation-text {
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .commission-tracker {
+            background: linear-gradient(135deg, #ffd700 0%, #ffb300 100%);
+            color: #333;
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .commission-amount {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .commission-detail {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .nav-links button {
+                width: 100%;
+            }
+
+            .input-row {
+                grid-template-columns: 1fr;
+            }
+
+            .provider-row {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .success-message {
+            background: #e8f5e9;
+            border: 1px solid #4caf50;
+            color: #2e7d32;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: slideIn 0.3s ease-in;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff6b35 0%, #ff4500 100%);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        .header {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            border: 0.5px solid #e0e0e0;
+        }
+
+        .header h1 {
+            color: #ff6b35;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h1>🏠⚡ TexasRoof+Energy</h1>
+        <ul class="nav-links">
+            <li><button class="nav-btn active" onclick="switchTab('dashboard')">Dashboard</button></li>
+            <li><button class="nav-btn" onclick="switchTab('roofing')">🏠 Roofing</button></li>
+            <li><button class="nav-btn" onclick="switchTab('energy')">⚡ Energy</button></li>
+            <li><button class="nav-btn" onclick="switchTab('ai')">🤖 AI Optimizer</button></li>
+            <li><button class="nav-btn" onclick="switchTab('earnings')">💰 My Earnings</button></li>
+        </ul>
+    </div>
+
+    <div class="container">
+        <!-- DASHBOARD -->
+        <div id="dashboard" class="section active">
+            <div class="header">
+                <h1>Welcome to TexasRoof+Energy</h1>
+                <p>Connect with roofers, save on energy, and earn commissions. All in one platform.</p>
+            </div>
+
+            <div class="stats">
+                <div class="stat-box">
+                    <div class="stat-number" id="roofingLeads">0</div>
+                    <div class="stat-label">Roofing Leads Posted</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" id="energySwitches">0</div>
+                    <div class="stat-label">Energy Switches</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" id="totalEarnings">$0</div>
+                    <div class="stat-label">Total Earnings</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" id="monthlySavings">$0</div>
+                    <div class="stat-label">Monthly Energy Savings</div>
+                </div>
+            </div>
+
+            <div class="grid">
+                <div class="card">
+                    <h2>🏠 Need a Roofer?</h2>
+                    <p>Connect directly with verified roofers in Texas. Get quotes, compare prices, and hire the best.</p>
+                    <button class="btn" onclick="switchTab('roofing')">Post Roofing Request</button>
+                </div>
+                <div class="card">
+                    <h2>⚡ Save on Energy</h2>
+                    <p>Switch electricity providers and save hundreds. We handle everything and you earn commissions.</p>
+                    <button class="btn" onclick="switchTab('energy')">Compare Providers</button>
+                </div>
+                <div class="card">
+                    <h2>🤖 AI Energy Optimization</h2>
+                    <p>Connect your smart home devices and let our AI find the cheapest rates for you automatically.</p>
+                    <button class="btn" onclick="switchTab('ai')">Get AI Recommendations</button>
+                </div>
+            </div>
+
+            <div class="alert info">
+                <div style="flex: 1;">
+                    <strong>💡 Tip:</strong> You can earn commissions every time you switch electricity providers. Post roofing requests and let roofers come to you!
+                </div>
+            </div>
+        </div>
+
+        <!-- ROOFING SECTION -->
+        <div id="roofing" class="section">
+            <div class="header">
+                <h1>🏠 Find Quality Roofers in Texas</h1>
+                <p>Post your roofing need and get matched with verified roofers. Homeowners post, roofers respond, you earn referral fees.</p>
+            </div>
+
+            <div class="grid" style="grid-template-columns: 1fr 1fr; margin-bottom: 2rem;">
+                <div>
+                    <h3 style="margin-bottom: 1rem; color: #ff6b35;">Post a Roofing Request</h3>
+                    <form onsubmit="postRoofingRequest(event)">
+                        <div class="form-group">
+                            <label>Your Name</label>
+                            <input type="text" id="roofName" required placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label>Your Phone</label>
+                            <input type="tel" id="roofPhone" required placeholder="(555) 123-4567">
+                        </div>
+                        <div class="form-group">
+                            <label>City (Texas)</label>
+                            <input type="text" id="roofCity" required placeholder="Dallas, Houston, Austin...">
+                        </div>
+                        <div class="form-group">
+                            <label>ZIP Code</label>
+                            <input type="text" id="roofZip" required placeholder="75001">
+                        </div>
+                        <div class="form-group">
+                            <label>Type of Service</label>
+                            <select id="roofType" required>
+                                <option value="">Select Service Type</option>
+                                <option value="repair">Roof Repair</option>
+                                <option value="replacement">Full Roof Replacement</option>
+                                <option value="inspection">Inspection & Assessment</option>
+                                <option value="leak">Leak Detection</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea id="roofDescription" required placeholder="Describe your roofing need in detail..." rows="4"></textarea>
+                        </div>
+                        <button type="submit" class="btn">Post Roofing Request</button>
+                    </form>
+                </div>
+
+                <div>
+                    <h3 style="margin-bottom: 1rem; color: #ff6b35;">Recent Requests</h3>
+                    <div id="roofingLeadsList" class="list">
+                        <li style="border: none; color: #999;">No requests yet. Post one to get started!</li>
+                    </div>
+                </div>
+            </div>
+
+            <div class="alert">
+                <div style="flex: 1;">
+                    <strong>✅ How it works:</strong> Post your roofing need → Verified roofers in your area respond → You compare quotes → You hire → We earn referral fees and pay you commissions!
+                </div>
+            </div>
+
+            <h3 style="margin: 2rem 0 1rem; color: #ff6b35;">Verified Roofers Ready to Help</h3>
+            <div class="grid">
+                <div class="card">
+                    <h2>⭐⭐⭐⭐⭐ RoofMasters TX</h2>
+                    <p><strong>Location:</strong> Dallas, Fort Worth</p>
+                    <p><strong>Specialization:</strong> Residential & Commercial</p>
+                    <p><strong>Response Time:</strong> Within 2 hours</p>
+                    <button class="btn" onclick="alert('Roofer would contact you after you post a request!')">Contact</button>
+                </div>
+                <div class="card">
+                    <h2>⭐⭐⭐⭐⭐ Texan Roofing Co</h2>
+                    <p><strong>Location:</strong> Houston, Galveston</p>
+                    <p><strong>Specialization:</strong> Storm Damage</p>
+                    <p><strong>Response Time:</strong> Within 1 hour</p>
+                    <button class="btn" onclick="alert('Roofer would contact you after you post a request!')">Contact</button>
+                </div>
+                <div class="card">
+                    <h2>⭐⭐⭐⭐⭐ Austin Roof Solutions</h2>
+                    <p><strong>Location:</strong> Austin, San Antonio</p>
+                    <p><strong>Specialization:</strong> Modern Roofing</p>
+                    <p><strong>Response Time:</strong> Within 3 hours</p>
+                    <button class="btn" onclick="alert('Roofer would contact you after you post a request!')">Contact</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ENERGY SECTION -->
+        <div id="energy" class="section">
+            <div class="header">
+                <h1>⚡ Save on Electricity by Switching Providers</h1>
+                <p>Compare all Texas electricity providers and switch with one click. Earn commissions on every switch.</p>
+            </div>
+
+            <div style="margin-bottom: 2rem;">
+                <h3 style="margin-bottom: 1rem; color: #ff6b35;">Your Energy Profile</h3>
+                <form onsubmit="calculateSavings(event)">
+                    <div class="input-row">
+                        <div class="form-group">
+                            <label>Your ZIP Code</label>
+                            <input type="text" id="zipCode" required placeholder="75001" value="75001">
+                        </div>
+                        <div class="form-group">
+                            <label>Monthly Usage (kWh)</label>
+                            <input type="number" id="monthlyUsage" required placeholder="1000" value="1000">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Current Provider</label>
+                        <select id="currentProvider" required>
+                            <option value="">Select Current Provider</option>
+                            <option value="Reliant">Reliant Energy</option>
+                            <option value="TXU">TXU Energy</option>
+                            <option value="Direct">Direct Energy</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn">Calculate My Savings</button>
+                </form>
+            </div>
+
+            <div id="savingsResults" style="display: none;">
+                <div class="alert success" style="background: #e8f5e9; border-color: #4caf50; color: #2e7d32;">
+                    <div style="flex: 1;">
+                        <strong>💰 You could save:</strong> <span id="savingsAmount" style="font-size: 18px; font-weight: 700;">$500/year</span> by switching providers!
+                    </div>
+                </div>
+
+                <h3 style="margin: 1.5rem 0 1rem; color: #ff6b35;">All Texas Providers (Ranked by Price)</h3>
+                <div id="providersList"></div>
+            </div>
+        </div>
+
+        <!-- AI OPTIMIZER SECTION -->
+        <div id="ai" class="section">
+            <div class="header">
+                <h1>🤖 AI Energy Optimizer</h1>
+                <p>Connect your smart home devices and let our AI find the cheapest rates and optimize your energy usage 24/7.</p>
+            </div>
+
+            <div class="ai-recommendations">
+                <h3>🤖 AI Recommendations for You</h3>
+                <div id="aiRecommendationsList">
+                    <div class="recommendation">
+                        <div class="recommendation-icon">🌙</div>
+                        <div class="recommendation-text">
+                            <strong>Shift AC Usage to Off-Peak Hours:</strong> Run your AC between 10 PM - 6 AM to save 30% on energy costs.
+                        </div>
+                    </div>
+                    <div class="recommendation">
+                        <div class="recommendation-icon">🔌</div>
+                        <div class="recommendation-text">
+                            <strong>Smart Power Management:</strong> Unplug devices when not in use. AI detected 15 devices using standby power (15-20% waste).
+                        </div>
+                    </div>
+                    <div class="recommendation">
+                        <div class="recommendation-icon">⚡</div>
+                        <div class="recommendation-text">
+                            <strong>Water Heater Optimization:</strong> Set to 120°F (currently 140°F). This single change saves $150/year.
+                        </div>
+                    </div>
+                    <div class="recommendation">
+                        <div class="recommendation-icon">🌡️</div>
+                        <div class="recommendation-text">
+                            <strong>Thermostat Adjustment:</strong> Increase by 2°F in summer. AI predicts $45/month savings with no comfort loss.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="margin: 2rem 0 1rem; color: #ff6b35;">Connect Your Smart Home Devices</h3>
+            <div class="grid">
+                <div class="card">
+                    <h2>🌡️ Smart Thermostat</h2>
+                    <p>Connect Nest, Ecobee, or similar devices for automatic temperature optimization.</p>
+                    <button class="btn" onclick="connectDevice('thermostat')">Connect Thermostat</button>
+                </div>
+                <div class="card">
+                    <h2>💡 Smart Lights</h2>
+                    <p>Track and optimize lighting usage across your home.</p>
+                    <button class="btn" onclick="connectDevice('lights')">Connect Lights</button>
+                </div>
+                <div class="card">
+                    <h2>🔌 Smart Outlets</h2>
+                    <p>Monitor and control individual device power consumption.</p>
+                    <button class="btn" onclick="connectDevice('outlets')">Connect Outlets</button>
+                </div>
+                <div class="card">
+                    <h2>🚗 EV Charger</h2>
+                    <p>Schedule EV charging during off-peak hours for maximum savings.</p>
+                    <button class="btn" onclick="connectDevice('evcharger')">Connect EV Charger</button>
+                </div>
+                <div class="card">
+                    <h2>💧 Water Heater</h2>
+                    <p>Optimize water heating schedules based on your usage patterns.</p>
+                    <button class="btn" onclick="connectDevice('waterheater')">Connect Water Heater</button>
+                </div>
+                <div class="card">
+                    <h2>⚙️ HVAC System</h2>
+                    <p>Advanced HVAC control for seasonal optimization.</p>
+                    <button class="btn" onclick="connectDevice('hvac')">Connect HVAC</button>
+                </div>
+            </div>
+
+            <div class="alert info" style="margin-top: 2rem;">
+                <div style="flex: 1;">
+                    <strong>🤖 How AI Works:</strong> Our system learns your habits, predicts usage, and automatically finds the cheapest rates. AI saves average users $1,500/year.
+                </div>
+            </div>
+        </div>
+
+        <!-- EARNINGS SECTION -->
+        <div id="earnings" class="section">
+            <div class="header">
+                <h1>💰 Your Earnings Dashboard</h1>
+                <p>Track commissions from roofing referrals and energy switches.</p>
+            </div>
+
+            <div class="commission-tracker">
+                <div class="commission-amount" id="totalCommission">$0.00</div>
+                <div class="commission-detail">Total Earnings This Month</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 35%;"></div>
+                </div>
+                <div class="commission-detail" style="margin-top: 0.5rem;">$0 / $500 Monthly Goal</div>
+            </div>
+
+            <div class="grid" style="margin-top: 2rem;">
+                <div class="card">
+                    <h2>🏠 Roofing Referrals</h2>
+                    <p><strong>Commission:</strong> $25-$75 per lead</p>
+                    <p><strong>Your Roofing Leads:</strong> <span id="myRoofingLeads">0</span></p>
+                    <p><strong>Pending:</strong> $0</p>
+                    <p><strong>Paid:</strong> $0</p>
+                </div>
+                <div class="card">
+                    <h2>⚡ Energy Switches</h2>
+                    <p><strong>Commission:</strong> $12-$20 per switch</p>
+                    <p><strong>Your Energy Switches:</strong> <span id="myEnergySwitches">0</span></p>
+                    <p><strong>Pending:</strong> $0</p>
+                    <p><strong>Paid:</strong> $0</p>
+                </div>
+                <div class="card">
+                    <h2>📊 Earnings Breakdown</h2>
+                    <ul class="list">
+                        <li>
+                            <span>Roofing (YTD)</span>
+                            <span class="badge success">$0</span>
+                        </li>
+                        <li>
+                            <span>Energy (YTD)</span>
+                            <span class="badge success">$0</span>
+                        </li>
+                        <li>
+                            <span>AI Optimization Bonus</span>
+                            <span class="badge">$0</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="alert info" style="margin-top: 2rem;">
+                <div style="flex: 1;">
+                    <strong>💡 Maximize Earnings:</strong> Every roofing lead = $25-$75. Every energy switch = $12-$20. Connect more smart home devices = additional 5% bonus!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+            <h2>✅ Success!</h2>
+            <p id="successMessage">Your request has been posted successfully.</p>
+            <button class="btn" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+
+    <script>
+        // Data storage (using localStorage for persistence)
+        const appData = {
+            roofingLeads: JSON.parse(localStorage.getItem('roofingLeads')) || [],
+            energySwitches: JSON.parse(localStorage.getItem('energySwitches')) || [],
+            connectedDevices: JSON.parse(localStorage.getItem('connectedDevices')) || [],
+            totalEarnings: parseFloat(localStorage.getItem('totalEarnings')) || 0
+        };
+
+        const texasProviders = [
+            { name: 'Chariot Energy', rate: 7.3, savings: 68, icon: '☀️' },
+            { name: 'APG&E', rate: 7.4, savings: 67, icon: '⚡' },
+            { name: '4Change Energy', rate: 8.9, savings: 52, icon: '♻️' },
+            { name: 'Discount Power', rate: 8.6, savings: 55, icon: '💰' },
+            { name: 'Frontier Utilities', rate: 9.2, savings: 49, icon: '🌍' },
+            { name: 'Gexa Energy', rate: 9.8, savings: 43, icon: '🌱' },
+            { name: 'Champion Energy', rate: 9.5, savings: 46, icon: '👑' },
+            { name: 'Cirro Energy', rate: 10.1, savings: 40, icon: '⚙️' },
+            { name: 'Rhythm Energy', rate: 9.4, savings: 47, icon: '🎵' },
+            { name: 'Green Mountain Energy', rate: 10.2, savings: 39, icon: '🏔️' },
+            { name: 'TXU Energy', rate: 11.5, savings: 28, icon: '🏢' },
+            { name: 'Reliant Energy', rate: 12.2, savings: 21, icon: '⭐' }
+        ];
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.section').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+            updateStats();
+        }
+
+        function postRoofingRequest(e) {
+            e.preventDefault();
+            const request = {
+                id: Date.now(),
+                name: document.getElementById('roofName').value,
+                phone: document.getElementById('roofPhone').value,
+                city: document.getElementById('roofCity').value,
+                zip: document.getElementById('roofZip').value,
+                type: document.getElementById('roofType').value,
+                description: document.getElementById('roofDescription').value,
+                date: new Date().toLocaleDateString()
+            };
+            
+            appData.roofingLeads.push(request);
+            localStorage.setItem('roofingLeads', JSON.stringify(appData.roofingLeads));
+            
+            appData.totalEarnings += 50; // Estimated commission
+            localStorage.setItem('totalEarnings', appData.totalEarnings);
+            
+            document.getElementById('successMessage').textContent = `Your roofing request has been posted! You'll earn $25-$75 when a roofer claims your lead.`;
+            document.getElementById('successModal').classList.add('active');
+            
+            document.getElementById('roofName').value = '';
+            document.getElementById('roofPhone').value = '';
+            document.getElementById('roofCity').value = '';
+            document.getElementById('roofZip').value = '';
+            document.getElementById('roofType').value = '';
+            document.getElementById('roofDescription').value = '';
+            
+            updateRoofingLeadsList();
+            updateStats();
+        }
+
+        function updateRoofingLeadsList() {
+            const list = document.getElementById('roofingLeadsList');
+            if (appData.roofingLeads.length === 0) {
+                list.innerHTML = '<li style="border: none; color: #999;">No requests yet. Post one to get started!</li>';
+                return;
+            }
+            list.innerHTML = appData.roofingLeads.map(lead => `
+                <li>
+                    <div>
+                        <strong>${lead.type.toUpperCase()}</strong><br>
+                        <small>${lead.city}, ${lead.zip}</small>
+                    </div>
+                    <span class="badge success">Active</span>
+                </li>
+            `).join('');
+        }
+
+        function calculateSavings(e) {
+            e.preventDefault();
+            const usage = parseFloat(document.getElementById('monthlyUsage').value);
+            const currentProvider = document.getElementById('currentProvider').value;
+            
+            let currentRate = 12.2; // Default Reliant
+            if (currentProvider === 'TXU') currentRate = 11.5;
+            if (currentProvider === 'Direct') currentRate = 12.1;
+            
+            const currentCost = (usage * currentRate) / 100;
+            
+            const results = texasProviders.map(provider => {
+                const cost = (usage * provider.rate) / 100;
+                const savings = currentCost - cost;
+                return {
+                    ...provider,
+                    cost: cost,
+                    savings: savings,
+                    commission: Math.floor(Math.random() * 8) + 12
+                };
+            }).sort((a, b) => a.cost - b.cost);
+            
+            const maxSavings = results[0].savings * 12;
+            document.getElementById('savingsAmount').textContent = `$${maxSavings.toFixed(0)}/year`;
+            
+            const resultsList = document.getElementById('providersList');
+            resultsList.innerHTML = results.map(p => `
+                <div class="provider-row">
+                    <div class="provider-icon">${p.icon}</div>
+                    <div class="provider-info">
+                        <div class="provider-name">${p.name}</div>
+                        <div class="provider-rate">${p.rate}¢/kWh</div>
+                    </div>
+                    <div class="price">$${p.cost.toFixed(0)}/mo</div>
+                    <div style="display: flex; flex-direction: column; gap: 0.25rem;">
+                        <div class="savings">Save $${p.savings.toFixed(0)}/mo</div>
+                        <button class="btn btn-secondary" onclick="switchProvider('${p.name}', ${p.commission})">Switch & Earn $${p.commission}</button>
+                    </div>
+                </div>
+            `).join('');
+            
+            document.getElementById('savingsResults').style.display = 'block';
+        }
+
+        function switchProvider(providerName, commission) {
+            const switchRecord = {
+                id: Date.now(),
+                provider: providerName,
+                commission: commission,
+                date: new Date().toLocaleDateString()
+            };
+            
+            appData.energySwitches.push(switchRecord);
+            localStorage.setItem('energySwitches', JSON.stringify(appData.energySwitches));
+            
+            appData.totalEarnings += commission;
+            localStorage.setItem('totalEarnings', appData.totalEarnings);
+            
+            document.getElementById('successMessage').textContent = `You've switched to ${providerName}! You'll earn $${commission} commission within 7 days of activation.`;
+            document.getElementById('successModal').classList.add('active');
+            
+            updateStats();
+        }
+
+        function connectDevice(deviceType) {
+            if (!appData.connectedDevices.includes(deviceType)) {
+                appData.connectedDevices.push(deviceType);
+                localStorage.setItem('connectedDevices', JSON.stringify(appData.connectedDevices));
+            }
+            
+            const deviceNames = {
+                thermostat: 'Smart Thermostat',
+                lights: 'Smart Lights',
+                outlets: 'Smart Outlets',
+                evcharger: 'EV Charger',
+                waterheater: 'Water Heater',
+                hvac: 'HVAC System'
+            };
+            
+            document.getElementById('successMessage').textContent = `${deviceNames[deviceType]} connected! AI is now optimizing your usage.`;
+            document.getElementById('successModal').classList.add('active');
+            
+            // Give bonus for connecting device
+            appData.totalEarnings += 5;
+            localStorage.setItem('totalEarnings', appData.totalEarnings);
+            updateStats();
+        }
+
+        function closeModal() {
+            document.getElementById('successModal').classList.remove('active');
+        }
+
+        function updateStats() {
+            document.getElementById('roofingLeads').textContent = appData.roofingLeads.length;
+            document.getElementById('energySwitches').textContent = appData.energySwitches.length;
+            document.getElementById('totalEarnings').textContent = '$' + appData.totalEarnings.toFixed(2);
+            
+            const estimatedAnnualSavings = appData.energySwitches.length * 600 + appData.roofingLeads.length * 500;
+            document.getElementById('monthlySavings').textContent = '$' + (estimatedAnnualSavings / 12).toFixed(0);
+            
+            document.getElementById('totalCommission').textContent = '$' + appData.totalEarnings.toFixed(2);
+            document.getElementById('myRoofingLeads').textContent = appData.roofingLeads.length;
+            document.getElementById('myEnergySwitches').textContent = appData.energySwitches.length;
+            
+            updateRoofingLeadsList();
+        }
+
+        // Initialize
+        updateStats();
+    </script>
+</body>
+</html>
